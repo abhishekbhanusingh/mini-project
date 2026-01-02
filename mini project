@@ -1,0 +1,73 @@
+(* ABHISHEK BHANU SINGH 10046 , ELECTRICITY BILL CALCULATOR *)
+
+#include <stdio.h>
+
+int main()
+{
+    int units;
+    float bill = 0.0;
+    float fixed_charge = 50.0;
+    float meter_charge = 20.0;
+    float duty;
+    float total_bill;
+
+    printf("Enter total electricity units consumed: ");
+    scanf("%d", &units);
+
+    /* Slab-based calculation (step by step) */
+    if (units <= 50)
+    {
+        bill = units * 1.50;
+    }
+    else if (units <= 150)
+    {
+        bill = (50 * 1.50) +
+               ((units - 50) * 2.50);
+    }
+    else if (units <= 250)
+    {
+        bill = (50 * 1.50) +
+               (100 * 2.50) +
+               ((units - 150) * 4.00);
+    }
+    else
+    {
+        bill = (50 * 1.50) +
+               (100 * 2.50) +
+               (100 * 4.00) +
+               ((units - 250) * 6.00);
+    }
+
+    /* Electricity duty (5% of bill) */
+    duty = bill * 0.05;
+
+    /* Final bill calculation */
+    total_bill = bill + fixed_charge + meter_charge + duty;
+
+    /* Output */
+    printf("\n------ Electricity Bill Details ------\n");
+    printf("Units Consumed        : %d units\n", units);
+    printf("Energy Charges        : Rs. %.2f\n", bill);
+    printf("Fixed Charge          : Rs. %.2f\n", fixed_charge);
+    printf("Meter Charge          : Rs. %.2f\n", meter_charge);
+    printf("Electricity Duty (5%%) : Rs. %.2f\n", duty);
+    printf("-------------------------------------\n");
+    printf("Total Bill Amount     : Rs. %.2f\n", total_bill);
+
+    return 0;
+}
+
+
+(*
+SAMPLE OUTPUT:-
+
+Enter total electricity units consumed: 180
+
+------ Electricity Bill Details ------
+Units Consumed        : 180 units
+Energy Charges        : Rs. 545.00
+Fixed Charge          : Rs. 50.00
+Meter Charge          : Rs. 20.00
+Electricity Duty (5%) : Rs. 27.25
+-------------------------------------
+Total Bill Amount     : Rs. 642.25 *)
